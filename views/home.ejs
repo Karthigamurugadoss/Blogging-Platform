@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blog Platform</title>
+</head>
+<body>
+
+<h1>📝 Blogging Platform</h1>
+
+<a href="/login">Admin Login</a>
+
+<hr>
+
+<% blogs.forEach(blog => { %>
+
+    <h2><%= blog.title %></h2>
+
+    <p>
+        <strong>Author:</strong>
+        <%= blog.author %>
+    </p>
+
+    <a href="/blog/<%= blog._id %>">Read More</a>
+
+    |
+
+    <a href="/edit/<%= blog._id %>">Edit</a>
+
+    |
+
+    <form action="/delete/<%= blog._id %>" method="POST" style="display:inline;">
+        <button type="submit">Delete</button>
+    </form>
+
+    <hr>
+
+<% }) %>
+
+</body>
+</html>
