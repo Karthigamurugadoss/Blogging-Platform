@@ -1,50 +1,32 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Create Blog</title>
+<title>Create Blog</title>
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
-<h1>Create New Blog</h1>
+<div class="overlay">
+
+<h1>Create Travel Blog</h1>
 
 <form action="/create" method="POST">
 
-    <label>Title</label>
-    <br>
+<input type="text" name="title" placeholder="Blog Title">
 
-    <input
-        type="text"
-        name="title"
-        required>
+<input type="text" name="author" placeholder="Author Name">
 
-    <br><br>
+<input type="text" name="image" placeholder="Image URL">
 
-    <label>Author</label>
-    <br>
+<textarea name="content" rows="8" placeholder="Write your blog"></textarea>
 
-    <input
-        type="text"
-        name="author"
-        required>
-
-    <br><br>
-
-    <label>Content</label>
-    <br>
-
-    <textarea
-        name="content"
-        rows="8"
-        cols="50"
-        required></textarea>
-
-    <br><br>
-
-    <button type="submit">
-        Publish Blog
-    </button>
+<button class="btn create">
+Publish Blog
+</button>
 
 </form>
+
+</div>
 
 </body>
 </html>

@@ -1,40 +1,61 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Blog Platform</title>
+    <title>Travel Blogging Platform</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
-<h1>📝 Blogging Platform</h1>
+<div class="overlay">
 
-<a href="/login">Admin Login</a>
+<nav>
+    <a href="/">Home</a>
+    <a href="/login">Admin Login</a>
+</nav>
 
-<hr>
+<h1>✈ Travel Blogging Platform</h1>
 
 <% blogs.forEach(blog => { %>
+
+<div class="card">
+
+    <% if(blog.image){ %>
+        <img src="<%= blog.image %>" alt="Travel Image">
+    <% } %>
 
     <h2><%= blog.title %></h2>
 
     <p>
-        <strong>Author:</strong>
-        <%= blog.author %>
+        <b>Author:</b> <%= blog.author %>
     </p>
 
-    <a href="/blog/<%= blog._id %>">Read More</a>
+    <p>
+        <%= blog.content.substring(0,200) %>...
+    </p>
 
-    |
+    <div class="button-group">
 
-    <a href="/edit/<%= blog._id %>">Edit</a>
+        <a class="btn view" href="/blog/<%= blog._id %>">
+            Read More
+        </a>
 
-    |
+        <a class="btn edit" href="/edit/<%= blog._id %>">
+            Edit
+        </a>
 
-    <form action="/delete/<%= blog._id %>" method="POST" style="display:inline;">
-        <button type="submit">Delete</button>
-    </form>
+        <form action="/delete/<%= blog._id %>" method="POST" style="display:inline;">
+            <button class="btn delete" type="submit">
+                Delete
+            </button>
+        </form>
 
-    <hr>
+    </div>
+
+</div>
 
 <% }) %>
+
+</div>
 
 </body>
 </html>

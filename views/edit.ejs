@@ -1,52 +1,44 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Edit Blog</title>
+<title>Edit Blog</title>
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
+
+<div class="overlay">
 
 <h1>Edit Blog</h1>
 
 <form action="/edit/<%= blog._id %>" method="POST">
 
-    <label>Title</label>
-    <br>
+<input
+type="text"
+name="title"
+value="<%= blog.title %>"
+>
 
-    <input
-        type="text"
-        name="title"
-        value="<%= blog.title %>"
-        required>
+<input
+type="text"
+name="author"
+value="<%= blog.author %>"
+>
 
-    <br><br>
+<input
+type="text"
+name="image"
+value="<%= blog.image %>"
+>
 
-    <label>Author</label>
-    <br>
+<textarea name="content" rows="8"><%= blog.content %></textarea>
 
-    <input
-        type="text"
-        name="author"
-        value="<%= blog.author %>"
-        required>
-
-    <br><br>
-
-    <label>Content</label>
-    <br>
-
-    <textarea
-        name="content"
-        rows="8"
-        cols="50"
-        required><%= blog.content %></textarea>
-
-    <br><br>
-
-    <button type="submit">
-        Update Blog
-    </button>
+<button class="btn edit">
+Update Blog
+</button>
 
 </form>
+
+</div>
 
 </body>
 </html>
